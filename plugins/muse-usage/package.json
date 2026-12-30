@@ -1,0 +1,41 @@
+{
+  "name": "openchamber-muse-usage",
+  "version": "1.0.0",
+  "description": "Muse Code allowance in the Usage panel, read with `muse usage --json`",
+  "private": true,
+  "type": "module",
+  "openchamber": {
+    "apiVersion": 1,
+    "engines": {
+      "openchamber": ">=2.12.0"
+    },
+    "contributes": {
+      "panel": {
+        "id": "muse-usage",
+        "name": "Muse",
+        "icon": "pulse"
+      },
+      "service": {
+        "entry": "service/main.js",
+        "runtime": "host",
+        "provides": [
+          "quota"
+        ],
+        "permissions": {
+          "exec": [
+            "muse"
+          ]
+        }
+      },
+      "quota": {
+        "providers": []
+      }
+    }
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/desutha/openchamber-plugins.git",
+    "directory": "plugins/muse-usage"
+  }
+}

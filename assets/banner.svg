@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="OpenChamber Plugins: see your AI fuel gauge before the tank is empty">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070b18"/>
+      <stop offset="1" stop-color="#150a2e"/>
+    </linearGradient>
+    <linearGradient id="neon" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#e879f9"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#22d3ee" stroke-opacity="0.09"/>
+    </pattern>
+    <style>
+      text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .blink { animation: blink 1.2s steps(1) infinite; }
+      .pulse { animation: pulse 3s ease-in-out infinite; }
+      @keyframes blink { 50% { opacity: 0; } }
+      @keyframes pulse { 50% { opacity: 0.55; } }
+    </style>
+  </defs>
+  <rect width="1200" height="360" rx="20" fill="url(#bg)"/>
+  <rect width="1200" height="360" rx="20" fill="url(#grid)"/>
+  <rect x="12" y="12" width="1176" height="336" rx="14" fill="none" stroke="url(#neon)" stroke-width="2" stroke-opacity="0.7"/>
+
+  <text x="64" y="78" font-size="18" fill="#22d3ee" letter-spacing="4">// MISSION CONTROL FOR YOUR TOKENS</text>
+  <text x="62" y="160" font-size="66" font-weight="700" fill="#f8fafc">OpenChamber</text>
+  <text x="62" y="232" font-size="66" font-weight="700" fill="url(#neon)">Plugins<tspan class="blink" fill="#22d3ee">_</tspan></text>
+  <text x="64" y="300" font-size="20" fill="#a5b4fc">See the fuel gauge before the tank is empty.</text>
+
+  <g transform="translate(720 76)">
+    <rect width="420" height="212" rx="14" fill="#0b1224" stroke="#334155"/>
+    <text x="24" y="38" font-size="17" fill="#e2e8f0">USAGE</text>
+    <circle class="pulse" cx="392" cy="32" r="6" fill="#4ade80"/>
+    <text x="24" y="84" font-size="15" fill="#94a3b8">Muse</text>
+    <rect x="124" y="72" width="270" height="12" rx="6" fill="#1e293b"/>
+    <rect x="124" y="72" width="115" height="12" rx="6" fill="url(#neon)"/>
+    <text x="24" y="128" font-size="15" fill="#94a3b8">ModelArk</text>
+    <text x="124" y="128" font-size="15" fill="#f8fafc">≈$ spend · tokens</text>
+    <text x="24" y="172" font-size="15" fill="#94a3b8">Panic</text>
+    <rect x="124" y="160" width="270" height="12" rx="6" fill="#1e293b"/>
+    <rect class="pulse" x="124" y="160" width="16" height="12" rx="6" fill="#4ade80"/>
+  </g>
+</svg>

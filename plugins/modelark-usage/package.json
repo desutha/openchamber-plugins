@@ -1,0 +1,41 @@
+{
+  "name": "openchamber-modelark-usage",
+  "version": "1.0.0",
+  "description": "BytePlus ModelArk estimated spend and tokens, from the local OpenCode database (read only)",
+  "private": true,
+  "type": "module",
+  "openchamber": {
+    "apiVersion": 1,
+    "engines": {
+      "openchamber": ">=2.12.0"
+    },
+    "contributes": {
+      "panel": {
+        "id": "modelark-usage",
+        "name": "ModelArk",
+        "icon": "pulse"
+      },
+      "service": {
+        "entry": "service/main.js",
+        "runtime": "host",
+        "provides": [
+          "quota"
+        ],
+        "permissions": {
+          "exec": [
+            "sqlite3"
+          ]
+        }
+      },
+      "quota": {
+        "providers": []
+      }
+    }
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/desutha/openchamber-plugins.git",
+    "directory": "plugins/modelark-usage"
+  }
+}

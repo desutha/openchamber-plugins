@@ -1,2 +1,126 @@
-# openchamber-plugins
-OpenChamber Plugins to support your brilliant projects
+<div align="center">
+
+<img src="assets/banner.svg" alt="OpenChamber Plugins: see your AI fuel gauge before the tank is empty" width="100%">
+
+<br>
+
+![License](https://img.shields.io/badge/license-MIT-22d3ee?style=for-the-badge&labelColor=0b1224)
+![OpenChamber](https://img.shields.io/badge/OpenChamber-%E2%89%A5%202.12-a855f7?style=for-the-badge&labelColor=0b1224)
+![Dependencies](https://img.shields.io/badge/dependencies-zero-4ade80?style=for-the-badge&labelColor=0b1224)
+![API keys requested](https://img.shields.io/badge/API%20keys%20requested-0-e879f9?style=for-the-badge&labelColor=0b1224)
+
+**Small plugins that put more of your AI usage into the [OpenChamber](https://github.com/openchamber/openchamber) Usage panel.**<br>
+Because "why did the model stop answering?" is a bad way to learn about quotas.
+
+[Plugins](#-the-crew) · [Install](#-launch-sequence) · [Privacy](#-what-it-touches) · [Troubleshooting](#-houston-we-have-a-problem) · [Support](#-fuel-the-ship)
+
+</div>
+
+---
+
+## 🛰 The crew
+
+| Plugin | What you see | Where the numbers come from | Honesty level |
+|---|---|---|---|
+| ⚡ **[Muse](plugins/muse-usage)** | Allowance used (current window and 7 days) with reset times | The official `muse usage --json` command | Straight from Muse |
+| 🧮 **[ModelArk](plugins/modelark-usage)** | Spend and tokens over 1, 7 and 30 days | OpenCode's local database, read only | **An estimate**, not your invoice |
+
+```text
+┌─ USAGE ──────────────────────────────────────┐
+│  Muse       Window   ████████░░░░░░░░   48%  │
+│             7d       ███░░░░░░░░░░░░░   21%  │
+│  ModelArk   30d      ≈$2.40 · 9.8M tok       │
+└──────────────────────────────────────────────┘
+          illustration with made-up numbers
+```
+
+## 🚀 Launch sequence
+
+**You need**
+
+- OpenChamber **2.12** or newer
+- macOS or Linux
+- For Muse: Muse Code installed at `~/.local/bin/muse` and signed in
+- For ModelArk: `sqlite3` at `/usr/bin/sqlite3`, and BytePlus ModelArk used through OpenCode
+
+**1. Grab the code**
+
+```bash
+git clone https://github.com/desutha/openchamber-plugins.git
+```
+
+**2. Dock a plugin**
+
+In OpenChamber, open **Settings → Extensions → Add extension**, choose the plugin folder, for example `openchamber-plugins/plugins/muse-usage`, and press **Add**.
+
+**3. Grant clearance**
+
+Read what the plugin asks for, then press **Allow and enable**.
+
+**4. Arrange your dashboard**
+
+Refresh the Usage panel and drag the rows into the order you like. If a new one is missing, enable it in the Usage settings.
+
+> 💡 Each folder under `plugins/` is its own extension. Install one, the other, or both.
+
+## 🔐 What it touches
+
+Your quota is your business. So here is the whole story:
+
+| | Muse | ModelArk |
+|---|---|---|
+| Runs | `muse usage --json` | `sqlite3 -readonly` |
+| Reads | The command's answer | `opencode/opencode.db`: provider, cost and token counts |
+| Writes | Nothing | Nothing |
+| Asks for your API keys | No | No |
+| Network calls made by the plugin itself | None (the Muse CLI talks to Meta) | None |
+
+Each plugin is a single short file: [muse](plugins/muse-usage/service/main.js), [modelark](plugins/modelark-usage/service/main.js). Read it before you trust it. That goes for any plugin, including these.
+
+### About the ModelArk numbers
+
+They are calculated from what OpenCode recorded, so:
+
+- usage of the same API key **outside OpenCode** is not counted
+- cost uses catalog prices, so your BytePlus bill may differ
+- token totals cover input, output and reasoning, **not cached tokens**
+- this is **spend**, not remaining quota or balance
+
+## 🧯 Houston, we have a problem
+
+| Symptom | Try this |
+|---|---|
+| `muse usage failed` | Run `muse usage` in a terminal. Sign in with `muse login` if needed. |
+| `Could not read the OpenCode database` | Check that `~/.local/share/opencode/opencode.db` exists, then refresh. |
+| ModelArk shows `$0.00 · 0 tok` | No ModelArk messages in that period. Your wallet is resting. |
+| Plugin does not appear | Update OpenChamber, then check **Settings → Extensions** that it is allowed. |
+
+## 🛠 Build your own
+
+A usage plugin is just two files: a `package.json` that declares a `quota` contribution, and a tiny local service that answers `POST /quota`. Copy the Muse folder, swap in your provider, and you have a new gauge.
+
+Ideas, bug reports and pull requests are welcome. Please base pull requests on the `dev` branch; `main` is what people install.
+
+## ☕ Fuel the ship
+
+These plugins are free and MIT licensed, and they stay that way.
+
+If one of them saved you from a surprise "quota exceeded" at 2 a.m., and you feel like sending a coffee back, the hatch is open:
+
+<div align="center">
+
+[![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-buy%20a%20coffee-ff5e5b?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/darmasutha)
+
+A ⭐ on the repo or a bug report is just as appreciated, and costs exactly **$0.00 · 0 tok**.
+
+</div>
+
+---
+
+<div align="center">
+
+**MIT** © Darma Sutha · See [LICENSE](LICENSE)
+
+<sub>Independent community project. Not affiliated with or endorsed by OpenChamber, OpenCode, Meta or BytePlus. Product names belong to their owners.</sub>
+
+</div>
