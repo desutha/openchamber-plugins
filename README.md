@@ -23,16 +23,15 @@ Because "why did the model stop answering?" is a bad way to learn about quotas.
 | Plugin | What you see | Where the numbers come from | Honesty level |
 |---|---|---|---|
 | ⚡ **[Muse](plugins/muse-usage)** | Allowance used (current window and 7 days) with reset times | The official `muse usage --json` command | Straight from Muse |
-| 🧮 **[ModelArk](plugins/modelark-usage)** | Spend and tokens over 1, 7 and 30 days | OpenCode's local database, read only | **An estimate**, not your invoice |
+| 🧮 **[ModelArk](plugins/modelark-usage)** | Spend over 1 day, a week and 30 days | OpenCode's local database, read only | **An estimate**, not your invoice |
 
-```text
-┌─ USAGE ──────────────────────────────────────┐
-│  Muse       Window   ████████░░░░░░░░   48%  │
-│             7d       ███░░░░░░░░░░░░░   21%  │
-│  ModelArk   30d      ≈$2.40 · 9.8M tok       │
-└──────────────────────────────────────────────┘
-          illustration with made-up numbers
-```
+<div align="center">
+
+<img src="assets/panel.svg" alt="Muse and ModelArk in the OpenChamber Usage panel" width="420">
+
+<sub>How it looks in the Usage panel (example numbers)</sub>
+
+</div>
 
 ## 🚀 Launch sequence
 
@@ -83,7 +82,6 @@ They are calculated from what OpenCode recorded, so:
 
 - usage of the same API key **outside OpenCode** is not counted
 - cost uses catalog prices, so your BytePlus bill may differ
-- token totals cover input, output and reasoning, **not cached tokens**
 - this is **spend**, not remaining quota or balance
 
 ## 🧯 Houston, we have a problem
@@ -92,7 +90,7 @@ They are calculated from what OpenCode recorded, so:
 |---|---|
 | `muse usage failed` | Run `muse usage` in a terminal. Sign in with `muse login` if needed. |
 | `Could not read the OpenCode database` | Check that `~/.local/share/opencode/opencode.db` exists, then refresh. |
-| ModelArk shows `$0.00 · 0 tok` | No ModelArk messages in that period. Your wallet is resting. |
+| ModelArk shows `$0.00 spent` | No ModelArk messages in that period. Your wallet is resting. |
 | Plugin does not appear | Update OpenChamber, then check **Settings → Extensions** that it is allowed. |
 
 ## 🛠 Build your own
@@ -111,7 +109,7 @@ If one of them saved you from a surprise "quota exceeded" at 2 a.m., and you fee
 
 [![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-buy%20a%20coffee-ff5e5b?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/darmasutha)
 
-A ⭐ on the repo or a bug report is just as appreciated, and costs exactly **$0.00 · 0 tok**.
+A ⭐ on the repo or a bug report is just as appreciated, and costs exactly **$0.00 spent**.
 
 </div>
 
