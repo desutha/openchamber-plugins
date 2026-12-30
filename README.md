@@ -23,14 +23,14 @@ Because "why did the model stop answering?" is a bad way to learn about quotas.
 | Plugin | What you see | Where the numbers come from | Honesty level |
 |---|---|---|---|
 | ⚡ **[Muse](plugins/muse-usage)** | Allowance used (current window and 7 days) with reset times | The official `muse usage --json` command | Straight from Muse |
-| 🎙 **[ElevenLabs](plugins/elevenlabs-usage)** | Credits used, with the reset time | ElevenLabs' official subscription endpoint | Straight from ElevenLabs |
+| 🎙 **[ElevenLabs](plugins/elevenlabs-usage)** | Credits used out of your limit, with the reset date | ElevenLabs' official subscription endpoint | Straight from ElevenLabs |
 | 🧮 **[ModelArk](plugins/modelark-usage)** | Spend over 1 day, a week and 30 days | OpenCode's local database, read only | **An estimate**, not your invoice |
 
 <div align="center">
 
-<img src="assets/panel.svg" alt="Muse and ModelArk in the OpenChamber Usage panel" width="420">
+<img src="assets/panel.svg" alt="Muse, ElevenLabs and ModelArk in the OpenChamber Usage panel" width="420">
 
-<sub>How Muse and ModelArk look in the Usage panel (example numbers)</sub>
+<sub>How the crew looks in the Usage panel (example numbers)</sub>
 
 </div>
 
@@ -58,9 +58,13 @@ In OpenChamber, open **Settings → Extensions → Add extension**, choose the p
 
 Read what the plugin asks for, then press **Allow and enable**.
 
-**4. Arrange your dashboard**
+**4. Put it on the panel**
 
-Refresh the Usage panel and drag the rows into the order you like. If a new one is missing, enable it in the Usage settings.
+Open **Settings → Usage**, pick the new provider and switch on **Show in work status panel**. If you have arranged the panel before, new providers stay hidden until you do this.
+
+**5. Arrange your dashboard**
+
+Drag the rows in the Usage panel into the order you like.
 
 > 💡 Each folder under `plugins/` is its own extension. Install one, or collect them all.
 
@@ -96,7 +100,8 @@ They are calculated from what OpenCode recorded, so:
 | `Could not read the OpenCode database` | Check that `~/.local/share/opencode/opencode.db` exists, then refresh. |
 | `ElevenLabs rejected the key` | Give the key permission to read the user, or reconnect ElevenLabs in OpenCode. |
 | ModelArk shows `$0.00 spent` | No ModelArk messages in that period. Your wallet is resting. |
-| Plugin does not appear | Update OpenChamber, then check **Settings → Extensions** that it is allowed. |
+| Plugin is allowed but not in the panel | **Settings → Usage** → pick it → **Show in work status panel**. |
+| Plugin is not listed at all | Update OpenChamber, then check in **Settings → Extensions** that it is allowed. |
 
 ## 🛠 Build your own
 

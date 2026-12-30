@@ -1,29 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="580" height="380" viewBox="0 0 580 380" role="img" aria-label="Usage panel showing Muse percentages and ModelArk spend, with example numbers">
-  <rect width="580" height="380" rx="16" fill="#1b1717"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="488" viewBox="0 0 580 488" role="img" aria-label="Usage panel showing Muse percentages, ElevenLabs credits and ModelArk spend, with example numbers">
+  <rect width="580" height="488" rx="16" fill="#1b1717"/>
   <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="25">
     <g fill="none" stroke="#a8a29e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M14 36h5l4-9 5 18 4-9h4"/>
+      <path d="M14 316h5l4-9 5 18 4-9h4"/>
       <path d="M14 208h5l4-9 5 18 4-9h4"/>
       <path d="M522 33l6 6 6-6"/>
+      <path d="M522 313l6 6 6-6"/>
       <path d="M522 205l6 6 6-6"/>
     </g>
     <g fill="#f5f5f4">
       <text x="52" y="45">Muse</text>
-      <text x="52" y="217">ModelArk</text>
+      <text x="52" y="217">ElevenLabs</text>
+      <text x="52" y="325">ModelArk</text>
     </g>
     <g fill="#a8a29e">
       <text x="52" y="97">Window <tspan font-size="21" fill="#78716c">4:00 PM</tspan></text>
       <text x="52" y="149">Weekly <tspan font-size="21" fill="#78716c">Mon 8:00 AM</tspan></text>
-      <text x="52" y="269">1d</text>
-      <text x="52" y="311">Weekly</text>
-      <text x="52" y="353">30d</text>
+      <text x="52" y="269">Credits <tspan font-size="21" fill="#78716c">Jan 1</tspan></text>
+      <text x="52" y="377">1d</text>
+      <text x="52" y="419">Weekly</text>
+      <text x="52" y="461">30d</text>
     </g>
     <g text-anchor="end" fill="#a8a29e">
       <text x="542" y="97" fill="#e5675c">92%</text>
       <text x="542" y="149">41%</text>
-      <text x="542" y="269">$0.20 spent</text>
-      <text x="542" y="311">$2.40 spent</text>
-      <text x="542" y="353">$7.80 spent</text>
+      <text x="542" y="269">25K / 100K credits</text>
+      <text x="542" y="377">$0.20 spent</text>
+      <text x="542" y="419">$2.40 spent</text>
+      <text x="542" y="461">$7.80 spent</text>
     </g>
   </g>
 </svg>
