@@ -18,17 +18,20 @@
       "service": {
         "entry": "service/main.js",
         "runtime": "host",
-        "provides": ["quota"]
+        "provides": [
+          "quota"
+        ]
       },
       "quota": {
-        "providers": ["elevenlabs"]
+        "providers": [
+          "elevenlabs"
+        ]
       }
     }
   },
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/desutha/openchamber-plugins.git",
-    "directory": "plugins/elevenlabs-usage"
+    "url": "https://github.com/desutha/openchamber-elevenlabs-usage.git"
   }
 }

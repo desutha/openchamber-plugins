@@ -35,7 +35,6 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/desutha/openchamber-plugins.git",
-    "directory": "plugins/muse-usage"
+    "url": "https://github.com/desutha/openchamber-muse-usage.git"
   }
 }
