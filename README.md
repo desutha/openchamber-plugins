@@ -47,15 +47,23 @@ Because "why did the model stop answering?" is a bad way to learn about quotas.
 - For Tavily or Firecrawl: the provider connected in OpenCode with `/connect` (an environment variable alone is not passed to plugins)
 - For ModelArk: `sqlite3` at `/usr/bin/sqlite3`, and BytePlus ModelArk used through OpenCode
 
-**1. Grab the code**
+**1. Copy a plugin address**
+
+| Plugin | Address |
+|---|---|
+| Muse | `https://github.com/desutha/openchamber-muse-usage` |
+| ElevenLabs | `https://github.com/desutha/openchamber-elevenlabs-usage` |
+| ModelArk | `https://github.com/desutha/openchamber-modelark-usage` |
+
+**2. Dock it**
+
+In OpenChamber, open **Settings → Extensions**, paste the address into **Folder, ZIP, or URL** and choose **Add**. Installed this way, a plugin can update itself.
+
+**Tavily** and **Firecrawl** are still in beta and have no address of their own yet. Clone this repository and add their folder instead:
 
 ```bash
 git clone https://github.com/desutha/openchamber-plugins.git
 ```
-
-**2. Dock a plugin**
-
-In OpenChamber, open **Settings → Extensions → Add extension**, choose the plugin folder, for example `openchamber-plugins/plugins/muse-usage`, and press **Add**.
 
 **3. Grant clearance**
 
