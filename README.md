@@ -24,6 +24,8 @@ Because "why did the model stop answering?" is a bad way to learn about quotas.
 |---|---|---|---|
 | ⚡ **[Muse](plugins/muse-usage)** | Allowance used (current window and 7 days) with reset times | The official `muse usage --json` command | Straight from Muse |
 | 🎙 **[ElevenLabs](plugins/elevenlabs-usage)** | Credits used out of your limit, with the reset date | ElevenLabs' official subscription endpoint | Straight from ElevenLabs |
+| 🔎 **[Tavily](plugins/tavily-usage)** `beta` | Plan, pay-as-you-go and key credits used | Tavily's official usage endpoint | **Tested with mock data only** |
+| 🔥 **[Firecrawl](plugins/firecrawl-usage)** `beta` | Credits left, with the reset date | Firecrawl's official credit endpoint | **Tested with mock data only** |
 | 🧮 **[ModelArk](plugins/modelark-usage)** | Spend over 1 day, a week and 30 days | OpenCode's local database, read only | **An estimate**, not your invoice |
 
 <div align="center">
@@ -42,6 +44,7 @@ Because "why did the model stop answering?" is a bad way to learn about quotas.
 - macOS or Linux
 - For Muse: Muse Code installed at `~/.local/bin/muse` and signed in
 - For ElevenLabs: ElevenLabs connected in OpenCode. A restricted API key needs permission to read the user
+- For Tavily or Firecrawl: the provider connected in OpenCode with `/connect` (an environment variable alone is not passed to plugins)
 - For ModelArk: `sqlite3` at `/usr/bin/sqlite3`, and BytePlus ModelArk used through OpenCode
 
 **1. Grab the code**
@@ -72,17 +75,19 @@ Drag the rows in the Usage panel into the order you like.
 
 Your quota is your business. So here is the whole story:
 
-| | Muse | ElevenLabs | ModelArk |
+| Plugin | What it does | Gets your API key? | Network calls by the plugin |
 |---|---|---|---|
-| Runs | `muse usage --json` | One `GET` request | `sqlite3 -readonly` |
-| Reads | The command's answer | Your subscription's credit counts | `opencode/opencode.db`: provider, cost and token counts |
-| Writes | Nothing | Nothing | Nothing |
-| Receives an API key | No | **Yes**, your ElevenLabs key from OpenCode | No |
-| Network calls made by the plugin itself | None (the Muse CLI talks to Meta) | `api.elevenlabs.io` only, redirects refused | None |
+| Muse | Runs `muse usage --json` | No | None (the Muse CLI talks to Meta) |
+| ElevenLabs | One `GET` for your credit counts | **Yes**, ElevenLabs only | `api.elevenlabs.io` |
+| Tavily | One `GET` for your credit usage | **Yes**, Tavily only | `api.tavily.com` |
+| Firecrawl | One `GET` for your team's credits | **Yes**, Firecrawl only | `api.firecrawl.dev` |
+| ModelArk | Reads provider, cost and token counts from `opencode.db` with `sqlite3 -readonly` | No | None |
 
-About that ElevenLabs key: OpenChamber hands it over only after you allow the plugin. It is used for that one request and is never stored or logged.
+None of them writes anything.
 
-Each plugin is a single short file: [muse](plugins/muse-usage/service/main.js), [elevenlabs](plugins/elevenlabs-usage/service/main.js), [modelark](plugins/modelark-usage/service/main.js). Read it before you trust it. That goes for any plugin, including these.
+About those keys: OpenChamber hands a plugin only its own provider's key, and only after you allow it. The key is used for that one request, redirects are refused, and it is never stored or logged.
+
+Each plugin is a single short file under `plugins/<name>/service/main.js`. Read it before you trust it. That goes for any plugin, including these.
 
 ### About the ModelArk numbers
 
@@ -98,14 +103,19 @@ They are calculated from what OpenCode recorded, so:
 |---|---|
 | `muse usage failed` | Run `muse usage` in a terminal. Sign in with `muse login` if needed. |
 | `Could not read the OpenCode database` | Check that `~/.local/share/opencode/opencode.db` exists, then refresh. |
+| `Tavily rejected the key` or `Firecrawl rejected the key` | Reconnect that provider in OpenCode. |
 | `ElevenLabs rejected the key` | Give the key permission to read the user, or reconnect ElevenLabs in OpenCode. |
 | ModelArk shows `$0.00 spent` | No ModelArk messages in that period. Your wallet is resting. |
 | Plugin is allowed but not in the panel | **Settings → Usage** → pick it → **Show in work status panel**. |
 | Plugin is not listed at all | Update OpenChamber, then check in **Settings → Extensions** that it is allowed. |
 
+## 🧪 Beta testers wanted
+
+**Tavily** and **Firecrawl** were built from their API references, and no real account has been near them yet. If you have one, you are the test pilot: install it, then [open an issue](https://github.com/desutha/openchamber-plugins/issues) saying whether the numbers match your dashboard. **Never paste your API key.**
+
 ## 🛠 Build your own
 
-A usage plugin is just two files: a `package.json` that declares a `quota` contribution, and a tiny local service that answers `POST /quota`. Copy the Muse folder, swap in your provider, and you have a new gauge.
+A usage plugin is just two files: a `package.json` that declares a `quota` contribution, and a tiny local service that answers `POST /quota`. Copy a plugin folder, swap in your provider, and you have a new gauge. Run the tests with `node --test tests/*.test.mjs`: no dependencies, no network, no real keys.
 
 Ideas, bug reports and pull requests are welcome. Please base pull requests on the `dev` branch; `main` is what people install.
 

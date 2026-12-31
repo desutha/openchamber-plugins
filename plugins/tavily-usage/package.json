@@ -1,0 +1,38 @@
+{
+  "name": "openchamber-tavily-usage",
+  "version": "0.1.0",
+  "description": "Beta: Tavily credit usage in the Usage panel",
+  "private": true,
+  "type": "module",
+  "openchamber": {
+    "apiVersion": 1,
+    "engines": {
+      "openchamber": ">=2.12.0"
+    },
+    "contributes": {
+      "panel": {
+        "id": "tavily-usage",
+        "name": "Tavily",
+        "icon": "pulse"
+      },
+      "service": {
+        "entry": "service/main.js",
+        "runtime": "host",
+        "provides": [
+          "quota"
+        ]
+      },
+      "quota": {
+        "providers": [
+          "tavily"
+        ]
+      }
+    }
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/desutha/openchamber-plugins.git",
+    "directory": "plugins/tavily-usage"
+  }
+}

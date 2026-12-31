@@ -1,0 +1,38 @@
+{
+  "name": "openchamber-firecrawl-usage",
+  "version": "0.1.0",
+  "description": "Beta: Firecrawl remaining credits in the Usage panel",
+  "private": true,
+  "type": "module",
+  "openchamber": {
+    "apiVersion": 1,
+    "engines": {
+      "openchamber": ">=2.12.0"
+    },
+    "contributes": {
+      "panel": {
+        "id": "firecrawl-usage",
+        "name": "Firecrawl",
+        "icon": "pulse"
+      },
+      "service": {
+        "entry": "service/main.js",
+        "runtime": "host",
+        "provides": [
+          "quota"
+        ]
+      },
+      "quota": {
+        "providers": [
+          "firecrawl"
+        ]
+      }
+    }
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/desutha/openchamber-plugins.git",
+    "directory": "plugins/firecrawl-usage"
+  }
+}
