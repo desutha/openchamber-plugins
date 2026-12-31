@@ -32,7 +32,7 @@ Because "why did the model stop answering?" is a bad way to learn about quotas.
 
 <img src="assets/panel.svg" alt="Muse, ElevenLabs and ModelArk in the OpenChamber Usage panel" width="420">
 
-<sub>How the crew looks in the Usage panel (example numbers)</sub>
+<sub>Muse, ElevenLabs and ModelArk in the Usage panel (example numbers)</sub>
 
 </div>
 
